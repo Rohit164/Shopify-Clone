@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WatchX Store</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">⌚ WatchX</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" onclick="closeMenu()">Home</a></li>
+      <li><a href="#shop" onclick="closeMenu()">Shop</a></li>
+      <li><a href="#reviews" onclick="closeMenu()">Reviews</a></li>
+      <li><a href="#faq" onclick="closeMenu()">FAQ</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span>Cart</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="hero-tag">New Collection 2025</p>
+      <h1>Tech That Fits<br/>Your Lifestyle.</h1>
+      <p class="hero-sub">Smartwatches, earbuds, phones and accessories — all in one place.</p>
+      <div class="hero-btns">
+        <a href="#shop" class="btn-primary">Shop Now</a>
+        <a href="#reviews" class="btn-ghost">See Reviews</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>50K+</strong><span>Happy Customers</span></div>
+      <div class="stat"><strong>200+</strong><span>Products</span></div>
+      <div class="stat"><strong>4.9★</strong><span>Avg Rating</span></div>
+    </div>
+  </section>
+
+  <!-- SHOP SECTION -->
+  <section class="shop-section" id="shop">
+    <div class="shop-header">
+      <h2 class="section-title">Our Products</h2>
+      <p class="section-sub">Browse by category</p>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="category-tabs" role="tablist">
+      <button class="tab-btn active" data-category="watches" role="tab" aria-selected="true" onclick="switchCategory('watches', this)">
+        <i class="fas fa-clock"></i> Watches
+      </button>
+      <button class="tab-btn" data-category="earbuds" role="tab" aria-selected="false" onclick="switchCategory('earbuds', this)">
+        <i class="fas fa-headphones"></i> Earbuds
+      </button>
+      <button class="tab-btn" data-category="phones" role="tab" aria-selected="false" onclick="switchCategory('phones', this)">
+        <i class="fas fa-mobile-alt"></i> Phones
+      </button>
+      <button class="tab-btn" data-category="accessories" role="tab" aria-selected="false" onclick="switchCategory('accessories', this)">
+        <i class="fas fa-plug"></i> Accessories
+      </button>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="products-grid" id="productsGrid"></div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews-section" id="reviews">
+    <h2 class="section-title">Customer Reviews</h2>
+    <p class="section-sub">What our customers are saying</p>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Absolutely love this watch! Battery lasts a full week and the fitness tracking is spot on."</p>
+        <span class="reviewer">— Rohit S.</span>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"The earbuds have incredible noise cancellation. Best purchase I've made this year."</p>
+        <span class="reviewer">— Priya M.</span>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★☆</div>
+        <p>"Great product overall. Setup was easy and syncs perfectly with my Android phone."</p>
+        <span class="reviewer">— Arjun K.</span>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Bought it as a gift and my partner is obsessed. Delivery was super fast too!"</p>
+        <span class="reviewer">— Sneha R.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section" id="faq">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How long is the battery life on smartwatches? <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">Up to 7 days on a single charge with normal usage.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Do products support Android and iOS? <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">Yes! All our devices are compatible with Android 6.0+ and iOS 11+.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Is warranty included? <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">Every purchase comes with a 1-year manufacturer warranty covering hardware defects.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          What is the return policy? <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">We offer a 30-day hassle-free return policy. Contact support and we'll handle the rest.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo">⌚ WatchX</div>
+        <p>Premium tech for everyday life.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+    <p class="footer-copy">© 2025 WatchX Store. All rights reserved.</p>
+  </footer>
+
+  <!-- PRODUCT MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+  <div class="modal" id="productModal" role="dialog" aria-modal="true" aria-label="Product details">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close modal">✕</button>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+  <div class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Shopping cart">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button onclick="closeCart()" class="close-cart" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="empty-cart">Your cart is empty.</p>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total">Total: <strong id="cartTotal">₹0</strong></div>
+      <button class="btn-primary" style="width:100%" onclick="goToCheckout()">Checkout</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
